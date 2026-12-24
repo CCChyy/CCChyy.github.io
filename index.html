@@ -149,6 +149,15 @@
     .date, .back { margin-left: auto }
     footer { border-top: 1px solid var(--rule); gap: 2px 23px; padding-top: 21px; color: var(--muted); font-size: 15px }
     footer a[href^="mailto"] { font-size: 15px }
+    .stats-info { padding: 0; background: none; color: var(--muted); font: inherit; border: 0; cursor: pointer }
+    .stats-info:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .23em }
+    #stats-panel { width: min(27rem, 91vw); padding: 26px; border: 1px solid var(--rule); border-radius: 10px; color: var(--body); font-size: 16px; line-height: 1.8 }
+    #stats-panel::backdrop { background: rgba(15, 32, 46, .26) }
+    #stats-panel h2 { font-size: 22px }
+    #stats-panel p { margin-block: 12px }
+    #stats-panel form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between }
+    #stats-panel button { border: 1px solid var(--rule); color: var(--blue); background: white; padding: 6px 14px; border-radius: 5px; font: 16px/1.7 var(--kai); cursor: pointer }
+    #stats-panel button:disabled { opacity: .65; cursor: default }
     @media (max-width: 870px) {
       main > section { grid-template-columns: minmax(0, 1fr); row-gap: 13px; padding-block: 24px 26px }
       #publications, #research { padding-block: 22px 18px; row-gap: 8px }
@@ -201,7 +210,7 @@
     }
     @media print {
       .page { width: 100%; padding: 0 }
-      nav, .back, .skip, .citation svg, .mobile-journal { display: none }
+      nav, .back, .skip, .citation svg, .mobile-journal, .stats-info, #stats-panel { display: none }
       .citation .authors, .citation .journal, .citation .pages, #pub-heading [lang] { display: inline }
       main > section { display: block; padding-block: 14px }
       h2 { margin: 0 0 10px; break-after: avoid }
@@ -209,6 +218,7 @@
       article, li, .group { break-inside: avoid }
     }
   </style>
+  <script defer src="assets/site-visits.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#publications">跳至已发表论文</a>
@@ -336,8 +346,19 @@
       <span>陈汇元<span class="dot">·</span>南开大学经济学院</span>
       <a href="mailto:nkuchy@163.com">nkuchy@163.com</a>
       <span>飞书 @陈汇元</span>
+      <button class="stats-info" type="button" aria-haspopup="dialog" aria-controls="stats-panel" hidden>统计设置</button>
       <a href="#top" class="back">回到顶部 ↑</a>
     </footer>
   </div>
+  <dialog id="stats-panel" aria-labelledby="stats-title">
+    <h2 id="stats-title">访问统计</h2>
+    <p>我通过 <a href="https://counter.dev/pages/privacy.html" target="_blank" rel="noopener noreferrer">Counter</a> 了解哪些研究更受关注。本站统计页面浏览、论文和作品链接点击，以及来源网站、设备类型和大致地区。</p>
+    <p>统计脚本不设置跟踪 Cookie，不发送网址参数或表单内容。你可以在当前浏览器中关闭统计。</p>
+    <p class="note" id="stats-state" role="status"></p>
+    <form method="dialog">
+      <button type="button" id="stats-toggle">停止统计我的访问</button>
+      <button value="close" autofocus>关闭</button>
+    </form>
+  </dialog>
 </body>
 </html>
