@@ -199,9 +199,9 @@
       .simulations { gap: 0 18px }
       .awards li { grid-template-columns: 4.2em 1fr; gap: 10px }
       .date, .awards time { font-size: 14px }
-      footer { gap: 4px 18px; font-size: 14px }
-      footer span:first-child { flex-basis: 100% }
-      .back { margin-left: 0 }
+      footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 14px }
+      footer > span:first-child { grid-column: 1 / -1 }
+      .stats-info, .back { justify-self: start; margin: 0; padding-block: 5px }
     }
     @media (max-width: 365px) {
       .page { padding-inline: 12px }
@@ -352,8 +352,8 @@
   </div>
   <dialog id="stats-panel" aria-labelledby="stats-title">
     <h2 id="stats-title">访问统计</h2>
-    <p>我通过 <a href="https://counter.dev/pages/privacy.html" target="_blank" rel="noopener noreferrer">Counter</a> 了解哪些研究更受关注。本站统计页面浏览、论文和作品链接点击，以及来源网站、设备类型和大致地区。</p>
-    <p>统计脚本不设置跟踪 Cookie，不发送网址参数或表单内容。你可以在当前浏览器中关闭统计。</p>
+    <p>本站使用 <a href="https://counter.dev/pages/privacy.html" target="_blank" rel="noopener noreferrer">Counter</a> 汇总页面浏览、来源网站域名及论文与作品链接的点击次数。</p>
+    <p>收到请求时，Counter 会接触你的 IP 地址和浏览器信息，用于汇总地区与设备类型。本站不设置跟踪 Cookie，也不发送网址参数或表单内容。</p>
     <p class="note" id="stats-state" role="status"></p>
     <form method="dialog">
       <button type="button" id="stats-toggle">停止统计我的访问</button>
