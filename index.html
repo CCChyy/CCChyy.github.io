@@ -137,6 +137,19 @@
     .group h3, .cv h3 { font-size: 17px; line-height: 2; color: var(--muted); margin: 0 }
     .group ul { line-height: 2; min-width: 0 }
     .group a, .cv a { text-wrap: pretty }
+    .selections { margin-top: 14px; align-items: baseline }
+    .selections ul { font-size: 16px; line-height: 1.85 }
+    .selections li { display: flex; align-items: baseline; gap: 0 16px; text-wrap: balance }
+    .selections .date { display: flex; align-items: baseline; gap: 16px; white-space: nowrap }
+    .selections a { order: -1; font: 15px/1.75 var(--kai) }
+    @container (max-width: 680px) {
+      .selections ul { list-style: disc; padding-left: 1.15em }
+      .selections li { display: list-item }
+      .selections li::marker { color: var(--muted); font-size: .72em }
+      .selections .theme { display: block }
+      .selections .date { font-size: 14px }
+      .selections a { order: 0; font-size: 14px }
+    }
     .simulations { display: flex; gap: 0 24px; flex-wrap: wrap }
     .cv h3:not(:first-child) { margin-top: 21px }
     .education li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; padding-block: 3px }
@@ -263,17 +276,37 @@
             <p>如果用户数据能提高下一期的模型质量，平台会怎样调整当期价格与训练投入？在相同的财政预算下，训练补贴与高质量数据集建设哪一种更能改善社会福利？</p>
             <p>本文构建包含两家平台、消费者与应用开发者的两期动态博弈模型。服务质量、消费者调用价格与开发者调用成本通过交叉网络外部性影响双边参与。只考虑当期利润时，数据飞轮主要改善未来的消费者剩余与社会福利。考虑跨期利润时，平台有动力在前期降价，并在数据获取与训练投入之间调整资源配置。</p>
             <p>训练补贴通过降低训练成本改善平台利润与消费者剩余。高质量数据集建设通过扩大有效数据供给增加消费者剩余。预算较低时，数据集建设带来的福利增量更大。预算超过临界水平后，训练补贴的效果更强。</p>
+            <div class="group selections">
+              <h3 id="flywheel-selections">论文入选</h3>
+              <ul aria-labelledby="flywheel-selections">
+                <li>2026 年中国世界经济学会年会暨中国世界经济学会中青年论坛</li>
+                <li>2026 年《管理科学学报》“数智时代的管理变革与韧性发展”联合论文工作坊</li>
+                <li>第三届全国数字经济学术年会暨“人工智能与经济学”研讨会</li>
+              </ul>
+            </div>
             <p class="note">相关研究见<a href="ai-platform-monetization-report/">开发者盈利模式比较</a>、<a href="zhipu-ai-case-dashboard.html">智谱 AI 案例</a>与 <a href="openrouter-analysis-report.html">OpenRouter 数据分析</a>。</p>
           </details>
           <details>
             <summary>用户注意力吸引、内容创作者激励与平台流量变现</summary>
             <p>平台怎样通过激励创作者吸引用户，并将注意力转化为订单？本文结合多阶段博弈模型与产业数据，比较统一激励与阶梯式激励。</p>
             <p>平台和创作者的服务质量共同影响用户如何分配注意力与作出消费决策。平台激励既能促使已有创作者改善服务，也能吸引更多创作者进入。随着内容供给扩张，创作者之间的注意力竞争也会加剧。阶梯式激励能否优于统一激励，取决于头部创作者的贡献、创作者之间的差异和激励治理成本。</p>
+            <div class="group selections">
+              <h3 id="attention-selections">论文入选</h3>
+              <ul aria-labelledby="attention-selections">
+                <li>
+                  <span>第 8 期香樟经济学 Seminar（天津）<span class="theme">“城市与区域经济高质量发展”</span></span>
+                  <time class="date" datetime="2026-09-19">2026.09.19</time>
+                </li>
+                <li>
+                  <span>数智时代平台经济创新发展与治理范式变革学术论坛</span>
+                  <span class="date"><time datetime="2026-06-28">2026.06.28</time><a href="https://economics.nankai.edu.cn/2026/0714/c15998a600323/page.htm">南开大学经济学院报道</a></span>
+                </li>
+              </ul>
+            </div>
             <figure>
               <img src="assets/attention-market-structure.png" width="1738" height="508" alt="上层为平台间的市场划分，下层展示平台 i 内部的内容创作者分布" loading="lazy">
               <figcaption>市场结构示意图</figcaption>
             </figure>
-            <p class="note">2026 年 9 月 19 日，第 8 期香樟经济学 Seminar（天津），主题为“城市与区域经济高质量发展”。<br>2026 年 6 月 28 日，数智时代平台经济创新发展与治理范式变革学术论坛。<a href="https://economics.nankai.edu.cn/2026/0714/c15998a600323/page.htm">南开大学经济学院报道</a></p>
           </details>
         </div>
       </section>
