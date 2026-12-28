@@ -139,16 +139,13 @@
     .group a, .cv a { text-wrap: pretty }
     .selections { margin-top: 14px; align-items: baseline }
     .selections ul { font-size: 16px; line-height: 1.85 }
-    .selections li { display: flex; align-items: baseline; gap: 0 16px; text-wrap: balance }
-    .selections .date { display: flex; align-items: baseline; gap: 16px; white-space: nowrap }
-    .selections a { order: -1; font: 15px/1.75 var(--kai) }
+    .selections li { text-wrap: balance }
+    .selections a { display: inline-block; margin-left: .7em; font: 15px/1.75 var(--kai) }
     @container (max-width: 680px) {
       .selections ul { list-style: disc; padding-left: 1.15em }
-      .selections li { display: list-item }
       .selections li::marker { color: var(--muted); font-size: .72em }
-      .selections .theme { display: block }
-      .selections .date { font-size: 14px }
-      .selections a { order: 0; font-size: 14px }
+      .selections .theme, .group.selections a { display: block; margin-left: 0; width: fit-content }
+      .selections a { font-size: 14px }
     }
     .simulations { display: flex; gap: 0 24px; flex-wrap: wrap }
     .cv h3:not(:first-child) { margin-top: 21px }
@@ -282,6 +279,7 @@
                 <li>2026 年中国世界经济学会年会暨中国世界经济学会中青年论坛</li>
                 <li>2026 年《管理科学学报》“数智时代的管理变革与韧性发展”联合论文工作坊</li>
                 <li>第三届全国数字经济学术年会暨“人工智能与经济学”研讨会</li>
+                <li>2026 年“数字经济与竞争政策论坛”</li>
               </ul>
             </div>
             <p class="note">相关研究见<a href="ai-platform-monetization-report/">开发者盈利模式比较</a>、<a href="zhipu-ai-case-dashboard.html">智谱 AI 案例</a>与 <a href="openrouter-analysis-report.html">OpenRouter 数据分析</a>。</p>
@@ -293,14 +291,8 @@
             <div class="group selections">
               <h3 id="attention-selections">论文入选</h3>
               <ul aria-labelledby="attention-selections">
-                <li>
-                  <span>第 8 期香樟经济学 Seminar（天津）<span class="theme">“城市与区域经济高质量发展”</span></span>
-                  <time class="date" datetime="2026-09-19">2026.09.19</time>
-                </li>
-                <li>
-                  <span>数智时代平台经济创新发展与治理范式变革学术论坛</span>
-                  <span class="date"><time datetime="2026-06-28">2026.06.28</time><a href="https://economics.nankai.edu.cn/2026/0714/c15998a600323/page.htm">南开大学经济学院报道</a></span>
-                </li>
+                <li>2026 年第 8 期香樟经济学 Seminar（天津）<span class="theme">“城市与区域经济高质量发展”</span></li>
+                <li>2026 年数智时代平台经济创新发展与治理范式变革学术论坛<a href="https://economics.nankai.edu.cn/2026/0714/c15998a600323/page.htm">南开大学经济学院报道</a></li>
               </ul>
             </div>
             <figure>
