@@ -89,21 +89,24 @@
     .intro { color: var(--body); text-wrap: pretty }
     header { padding-bottom: 34px }
     main > section { display: grid; grid-template-columns: 144px minmax(0, 1fr); column-gap: 24px; border-top: 1px solid var(--rule); padding: 27px 0 31px }
-    #publications { border-top-color: #8d9eab; align-items: center }
+    #publications { border-top-color: #8d9eab }
     h2 { font-size: 23px; line-height: 1.4; letter-spacing: .045em }
     h2 span { display: block; margin-top: 5px; color: var(--muted); font: italic 15px/1.45 var(--latin); letter-spacing: 0 }
     strong { font-weight: 650; color: var(--ink) }
     .paper, .papers { container-type: inline-size }
-    .citation, summary { display: flex; align-items: center; width: 100%; min-height: 44px; gap: 12px; line-height: 1.6 }
-    .citation { font-size: 14.5px; color: var(--muted) }
-    .citation:hover { text-decoration: none }
+    summary { display: flex; align-items: center; width: 100%; min-height: 44px; gap: 12px; line-height: 1.6; list-style: none; justify-content: space-between }
+    .paper { position: relative }
+    .paper summary { width: calc(100% - 32px); justify-content: flex-start; gap: 10px; font: 14.5px/1.6 var(--song); color: var(--muted) }
+    .paper summary::after { content: none }
+    .paper summary:hover { text-decoration: none }
+    .paper summary:hover .paper-title { text-decoration: underline; text-decoration-thickness: 1px }
+    .paper details[open] .paper-title { color: var(--ink) }
     .paper-title, .papers summary { font: 500 18px/1.6 var(--kai); color: var(--blue) }
-    .citation:hover .paper-title { text-decoration: underline; text-decoration-thickness: 1px }
     .authors { margin-left: auto }
     .journal, .authors { white-space: nowrap }
-    .citation svg { flex: none; color: var(--blue) }
-    .mobile-journal { display: none }
-    summary { list-style: none; justify-content: space-between }
+    .citation { position: absolute; top: 0; right: -10px; display: grid; place-items: center; width: 40px; height: 44px }
+    .citation:hover svg, .citation:focus-visible svg { transform: translate(1px,-1px) }
+    .mobile-journal, .paper .by-authors { display: none }
     summary::-webkit-details-marker { display: none }
     summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 4px 0; border-right: 1.4px solid; border-bottom: 1.4px solid; transform: rotate(45deg) }
     details[open] > summary { color: var(--ink) }
@@ -111,21 +114,25 @@
     details p { margin-top: 11px; font-size: 16px; max-width: 45em }
     .papers details[open] { padding-bottom: 16px }
     .papers details[open] + details { border-top: 1px solid var(--rule); padding-top: 6px }
-    #research { padding-top: 21px; padding-bottom: 23px }
-    #research h2 { padding-top: 6px }
+    #publications, #research { padding-top: 21px; padding-bottom: 23px }
+    #pub-heading, #research h2 { padding-top: 6px }
     @container (max-width: 860px) {
       .paper-title { font-size: 17px }
-      .citation { gap: 8px; font-size: 14px }
+      .paper summary { gap: 8px; font-size: 14px }
     }
-    @container (max-width: 815px) {
+    @container (max-width: 835px) {
       .pages { display: none }
     }
-    @container (max-width: 755px) {
+    @container (max-width: 775px) {
       .authors { display: none }
+      .paper .by-authors { display: block; margin: 0 }
       .journal { margin-left: auto }
     }
     @container (max-width: 475px) {
-      .paper-title, .papers summary { font-size: clamp(12px, calc((100cqi - 25px) / 23), 18px) }
+      .papers summary { font-size: clamp(12px, calc((100cqi - 25px) / 23), 18px) }
+      .paper summary { width: calc(100% - 25px) }
+      .paper-title { font-size: clamp(12px, calc((100cqi - 27px) / 23), 18px) }
+      .citation { width: 34px }
     }
     .note, figcaption { color: var(--muted); font-size: 15px; line-height: 1.75 }
     .note a { white-space: normal }
@@ -140,6 +147,7 @@
     .selections { margin-top: 14px; align-items: baseline }
     .selections ul { font-size: 16px; line-height: 1.85 }
     .selections li { text-wrap: balance }
+    .selections .keep { white-space: nowrap }
     .selections a { display: inline-block; margin-left: .7em; font: 15px/1.75 var(--kai) }
     @container (max-width: 680px) {
       .selections ul { list-style: disc; padding-left: 1.15em }
@@ -171,7 +179,7 @@
     @media (max-width: 870px) {
       main > section { grid-template-columns: minmax(0, 1fr); row-gap: 13px; padding-block: 24px 26px }
       #publications, #research { padding-block: 22px 18px; row-gap: 8px }
-      #research h2 { padding-top: 0 }
+      #pub-heading, #research h2 { padding-top: 0 }
       .masthead { display: contents }
       header { display: flex; flex-direction: column; padding-bottom: 15px }
       nav { order: 1; margin-top: 13px; gap: 0 24px }
@@ -182,7 +190,6 @@
       #pub-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px }
       #pub-heading [lang] { display: none }
       .journal { display: none }
-      .citation svg { margin-left: auto }
       .mobile-journal { display: inline; font: 14px/1.5 var(--song); margin: 0; white-space: nowrap }
     }
     @media (max-width: 560px) {
@@ -196,8 +203,7 @@
       nav { width: 100%; gap: 0 8px; justify-content: space-between; font-size: clamp(13px, 3.85vw, 16px) }
       nav a { min-height: 42px; display: inline-flex; align-items: center }
       .dot { margin-inline: .35em }
-      .citation, .papers summary { gap: 6px }
-      .citation svg { width: 14px }
+      .papers summary { gap: 6px }
       .cv summary { min-height: 44px; font-size: 16px }
       .education li { display: block; padding-block: 5px }
       .education .date { margin: 1px 0 0 }
@@ -216,12 +222,13 @@
     @media (max-width: 365px) {
       .page { padding-inline: 12px }
       .mobile-journal { font-size: 13px }
-      .paper-title, .papers summary { letter-spacing: -.02em }
+      .paper-title, .papers summary { letter-spacing: -.03em }
     }
     @media print {
       .page { width: 100%; padding: 0 }
-      nav, .back, .skip, .citation svg, .mobile-journal, .stats-info, #stats-panel { display: none }
-      .citation .authors, .citation .journal, .citation .pages, #pub-heading [lang] { display: inline }
+      nav, .back, .skip, .citation, .paper .by-authors, .mobile-journal, .stats-info, #stats-panel { display: none }
+      .paper .authors, .paper .journal, .paper .pages, #pub-heading [lang] { display: inline }
+      .paper summary { width: 100%; flex-wrap: wrap }
       main > section { display: block; padding-block: 14px }
       h2 { margin: 0 0 10px; break-after: avoid }
       h3, summary { break-after: avoid }
@@ -254,12 +261,30 @@
       <section id="publications" aria-labelledby="pub-heading">
         <h2 id="pub-heading">发表论文<span lang="en">Publications</span><span class="mobile-journal">《中国工业经济》2026(11)</span></h2>
         <article id="membership-pricing" class="paper">
+          <details>
+            <summary title="展开或收起论文摘要、入选会议及项目经历">
+              <span class="paper-title">互联网平台付费会员定价策略的竞争效应与福利效应</span>
+              <span class="authors">李世杰、<strong>陈汇元</strong>、何元</span>
+              <span class="journal">《中国工业经济》<time datetime="2026-11">2026</time>(11)<span class="pages">, 102–126</span></span>
+            </summary>
+            <div class="by-authors note">李世杰、<strong>陈汇元</strong>、何元</div>
+            <p class="abstract">随着互联网平台业务不断拓展，付费会员定价策略成为平台企业实现用户留存的有效手段。本文构建了包含平台、商家与用户的双寡头多阶段博弈模型，考察付费会员定价策略的竞争效应与福利效应。理论分析表明，付费会员定价策略兼具用户留存与用户获取的双重功能。增值服务发挥留存高忠诚度会员的作用，优惠补贴则主要吸引竞争平台用户。平台最优增值服务投入随竞争情形变化，体现为基础服务效应、拓展服务效应与垄断服务效应的共同作用；面向低忠诚度会员的会员费用则存在相对优惠效应与绝对优惠效应。实证检验发现，平台先发优势能够弱化会员费用上涨对会员规模的负向影响，并强化会员服务改善对会员规模的正向作用。数值仿真则表明，付费会员定价策略能够通过改善增值服务质量、提高会员边际效用与扩大会员覆盖范围提升消费者剩余。由此，平台会员定价治理不宜仅关注价格高低，还应同时考察补贴规则、服务质量与市场竞争结构，防止优惠补贴演化为排斥竞争的工具。</p>
+            <div class="group selections">
+              <h3 id="membership-selections">论文入选</h3>
+              <ul aria-labelledby="membership-selections">
+                <li>2025 年第二届<span class="keep">全国数字经济学术年会</span>暨“数智时代的经济学创新”研讨会</li>
+              </ul>
+            </div>
+            <div class="group selections">
+              <h3 id="membership-project">相关项目</h3>
+              <ul aria-labelledby="membership-project">
+                <li>国家级大学生创新创业训练计划项目<span class="keep">（编号 202410055038）</span>，结项获评二等奖。</li>
+              </ul>
+            </div>
+          </details>
           <a class="citation" href="assets/membership-pricing-cie-2026.pdf" type="application/pdf" target="_blank" rel="noopener"
              title="在新标签页打开论文全文（PDF，25 页）"
-             aria-label="互联网平台付费会员定价策略的竞争效应与福利效应，李世杰、陈汇元、何元，《中国工业经济》2026 年第 11 期，第 102–126 页，在新标签页打开 PDF 全文">
-            <span class="paper-title">互联网平台付费会员定价策略的竞争效应与福利效应</span>
-            <span class="authors">李世杰、<strong>陈汇元</strong>、何元</span>
-            <span class="journal">《中国工业经济》<time datetime="2026-11">2026</time>(11)<span class="pages">, 102–126</span></span>
+             aria-label="在新标签页打开《互联网平台付费会员定价策略的竞争效应与福利效应》全文（PDF，25 页）">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
           </a>
         </article>
@@ -270,15 +295,13 @@
         <div class="papers">
           <details>
             <summary>生成式人工智能平台的数据飞轮效应与政策设计</summary>
-            <p>如果用户数据能提高下一期的模型质量，平台会怎样调整当期价格与训练投入？在相同的财政预算下，训练补贴与高质量数据集建设哪一种更能改善社会福利？</p>
-            <p>本文构建包含两家平台、消费者与应用开发者的两期动态博弈模型。服务质量、消费者调用价格与开发者调用成本通过交叉网络外部性影响双边参与。只考虑当期利润时，数据飞轮主要改善未来的消费者剩余与社会福利。考虑跨期利润时，平台有动力在前期降价，并在数据获取与训练投入之间调整资源配置。</p>
-            <p>训练补贴通过降低训练成本改善平台利润与消费者剩余。高质量数据集建设通过扩大有效数据供给增加消费者剩余。预算较低时，数据集建设带来的福利增量更大。预算超过临界水平后，训练补贴的效果更强。</p>
+            <p class="abstract">如果用户数据能提高下一期的模型质量，平台会怎样调整当期价格与训练投入？在相同的财政预算下，训练补贴与高质量数据集建设哪一种更能改善社会福利？本文构建包含两家平台、消费者与应用开发者的两期动态博弈模型。服务质量、消费者调用价格与开发者调用成本通过交叉网络外部性影响双边参与。只考虑当期利润时，数据飞轮主要改善未来的消费者剩余与社会福利。考虑跨期利润时，平台有动力在前期降价，并在数据获取与训练投入之间调整资源配置。训练补贴通过降低训练成本改善平台利润与消费者剩余。高质量数据集建设通过扩大有效数据供给增加消费者剩余。预算较低时，数据集建设带来的福利增量更大。预算超过临界水平后，训练补贴的效果更强。</p>
             <div class="group selections">
               <h3 id="flywheel-selections">论文入选</h3>
               <ul aria-labelledby="flywheel-selections">
                 <li>2026 年中国世界经济学会年会暨中国世界经济学会中青年论坛</li>
                 <li>2026 年《管理科学学报》“数智时代的管理变革与韧性发展”联合论文工作坊</li>
-                <li>第三届全国数字经济学术年会暨“人工智能与经济学”研讨会</li>
+                <li>2026 年第三届<span class="keep">全国数字经济学术年会</span>暨“人工智能与经济学”研讨会</li>
                 <li>2026 年“数字经济与竞争政策论坛”</li>
               </ul>
             </div>
@@ -286,8 +309,11 @@
           </details>
           <details>
             <summary>用户注意力吸引、内容创作者激励与平台流量变现</summary>
-            <p>平台怎样通过激励创作者吸引用户，并将注意力转化为订单？本文结合多阶段博弈模型与产业数据，比较统一激励与阶梯式激励。</p>
-            <p>平台和创作者的服务质量共同影响用户如何分配注意力与作出消费决策。平台激励既能促使已有创作者改善服务，也能吸引更多创作者进入。随着内容供给扩张，创作者之间的注意力竞争也会加剧。阶梯式激励能否优于统一激励，取决于头部创作者的贡献、创作者之间的差异和激励治理成本。</p>
+            <p class="abstract">平台怎样通过激励创作者吸引用户，并将注意力转化为订单？本文结合多阶段博弈模型与产业数据，比较统一激励与阶梯式激励。平台和创作者的服务质量共同影响用户如何分配注意力与作出消费决策。平台激励既能促使已有创作者改善服务，也能吸引更多创作者进入。随着内容供给扩张，创作者之间的注意力竞争也会加剧。阶梯式激励能否优于统一激励，取决于头部创作者的贡献、创作者之间的差异和激励治理成本。</p>
+            <figure>
+              <img src="assets/attention-market-structure.png" width="1738" height="508" alt="上层为平台间的市场划分，下层展示平台 i 内部的内容创作者分布" loading="lazy">
+              <figcaption>市场结构示意图</figcaption>
+            </figure>
             <div class="group selections">
               <h3 id="attention-selections">论文入选</h3>
               <ul aria-labelledby="attention-selections">
@@ -295,10 +321,6 @@
                 <li>2026 年数智时代平台经济创新发展与治理范式变革学术论坛<a href="https://economics.nankai.edu.cn/2026/0714/c15998a600323/page.htm">南开大学经济学院报道</a></li>
               </ul>
             </div>
-            <figure>
-              <img src="assets/attention-market-structure.png" width="1738" height="508" alt="上层为平台间的市场划分，下层展示平台 i 内部的内容创作者分布" loading="lazy">
-              <figcaption>市场结构示意图</figcaption>
-            </figure>
           </details>
         </div>
       </section>
