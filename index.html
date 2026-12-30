@@ -162,7 +162,10 @@
     .date small { font: 14px/1.5 var(--kai) }
     .cv summary { font-size: 17px; flex-wrap: wrap; min-height: 37px; padding: 2px 0; row-gap: 0 }
     .cv details p { margin: 3px 0 12px }
-    .awards li { display: grid; grid-template-columns: 5.5em 1fr; column-gap: 16px; align-items: baseline; padding: 3px 0; line-height: 1.75 }
+    .awards, .awards dd { margin: 0 }
+    .awards > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); column-gap: 16px; align-items: baseline }
+    .awards > div + div { margin-top: 9px }
+    .awards li { padding: 3px 0; line-height: 1.75 }
     .date, .awards time { color: var(--muted); font: 15px/1.7 var(--latin); font-variant-numeric: tabular-nums }
     .date, .back { margin-left: auto }
     footer { border-top: 1px solid var(--rule); gap: 2px 23px; padding-top: 21px; color: var(--muted); font-size: 15px }
@@ -213,7 +216,8 @@
       .group a { display: inline-block; text-wrap: balance }
       .group + .group { margin-top: 13px }
       .simulations { gap: 0 18px }
-      .awards li { grid-template-columns: 4.2em 1fr; gap: 10px }
+      .awards > div { grid-template-columns: 3.2em minmax(0, 1fr); column-gap: 10px }
+      .awards li { text-wrap: balance }
       .date, .awards time { font-size: 14px }
       footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 14px }
       footer > span:first-child { grid-column: 1 / -1 }
@@ -378,15 +382,36 @@
             <p>在有品电商中心中台使用 SQL 和 Python 分析会员注册、活跃与消费数据，支持四类行业的会员频道选品。参与会员日、618 和 816 活动策划与执行，跟踪曝光、访问、转化和 GMV，优化开卡路径与会员权益。</p>
           </details>
           <h3 id="honors">竞赛与荣誉</h3>
-          <ul class="awards">
-            <li><time datetime="2026">2026</time><span>研究生推免生奖学金</span></li>
-            <li><time datetime="2026">2026</time><span>南开大学 2026 届本科优秀毕业生</span></li>
-            <li><time datetime="2025">2025</time><span>美国大学生数学建模竞赛（MCM）M 奖（Meritorious Winner）<br><span class="note">负责建模与编程，使用遗传算法和 Python 分析<a href="sustainable-tourism-model.html">朱诺可持续旅游</a>。</span></span></li>
-            <li><time datetime="2025">2025</time><span>中国国际大学生创新大赛天津赛区银奖</span></li>
-            <li><time datetime="2024">2024</time><span>全国大学生数学竞赛（非数学 B 类）三等奖</span></li>
-            <li><time datetime="2024">2024</time><span>中国国际大学生创新大赛全国银奖、天津赛区金奖</span></li>
-            <li><time datetime="2024">2024</time><span>国家级大学生创新训练计划项目主持人</span></li>
-          </ul>
+          <dl class="awards" aria-labelledby="honors">
+            <div>
+              <dt><time datetime="2026">2026</time></dt>
+              <dd>
+                <ul>
+                  <li>研究生推免生奖学金</li>
+                  <li title="南开大学 2026 届本科优秀毕业生">南开大学本科优秀毕业生</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt><time datetime="2025">2025</time></dt>
+              <dd>
+                <ul>
+                  <li>美国大学生数学建模竞赛（MCM）M 奖（Meritorious Winner）<br><span class="note">负责建模与编程，使用遗传算法和 Python 分析<a href="sustainable-tourism-model.html">朱诺可持续旅游</a>。</span></li>
+                  <li>中国国际大学生创新大赛天津赛区银奖</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt><time datetime="2024">2024</time></dt>
+              <dd>
+                <ul>
+                  <li>全国大学生数学竞赛（非数学 B 类）三等奖</li>
+                  <li>中国国际大学生创新大赛全国银奖、天津赛区金奖</li>
+                  <li>国家级大学生创新训练计划项目主持人</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
     </main>
